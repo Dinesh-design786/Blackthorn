@@ -1,0 +1,16 @@
+{
+  "name": "blackthorn-extraction",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-11-23",
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "blackthorn-visits",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}
