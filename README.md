@@ -1,5 +1,7 @@
 # Blackthorn — Extraction
 
+**[Play Blackthorn in your browser](https://blackthorn.alian786alian.workers.dev/)**
+
 ![Blackthorn cover art showing a cabin in a moonlit forest](dist/assets/blackthorn-cover.webp)
 
 You hear your own footsteps at the far end of an empty hospital corridor. In St. Jude’s Asylum, the intercom can replay the rhythm you just walked. Stop and listen before you follow it.
