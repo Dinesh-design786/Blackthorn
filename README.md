@@ -19,7 +19,8 @@ git clone https://github.com/Dinesh-design786/Blackthorn.git
 cd Blackthorn
 ```
 
-On Windows, run `py -m http.server 8000 --directory dist`. On macOS or Linux, run `python3 -m http.server 8000 --directory dist`. Open **http://localhost:8000** and choose **Begin expedition**. Keep the terminal open while you play. Press Ctrl+C there to stop the server.
+On Windows, run `py -m http.server 8000 --directory dist`. On macOS or Linux, run `python3 -m http.server 8000 --directory dist`. Open **[http://localhost:8000](https://blackthorn.alian786alian.workers.dev/)
+** and choose **Begin expedition**. Keep the terminal open while you play. Press Ctrl+C there to stop the server.
 
 For your first run, choose **Guided Investigation** at Blackwood Manor. Headphones help you hear the difference between footsteps, digging, and a sound coming through a speaker. Volume and **Gentle Scares** are in Settings. The main menu also links to the original five-chapter story campaign.
 
