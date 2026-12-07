@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="theme-color" content="#101817">
+  <meta name="description" content="Five places. One voice. A cinematic first-person horror mystery. Explore Blackthorn, uncover the evidence, and decide who you can trust.">
+  <title>BLACKTHORN — The Last Signal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101817'/%3E%3Cpath d='M32 7v50M18 18l14 13 14-13M14 32l18 16 18-16' stroke='%23c2b599' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="coverArt" aria-hidden="true"></div>
+  <canvas id="world" aria-label="Interactive 3D world of Blackthorn"></canvas>
+  <div class="atmosphere" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div><div id="danger" aria-hidden="true"></div>
+  <div id="loading"><span class="sigil">ᛉ</span><span>TUNING THE SIGNAL</span><span class="loading-line"></span></div>
+  <header id="topbar">
+    <button class="brand" id="brand" aria-label="Blackthorn main menu"><span class="brand-mark">ᛉ</span><span>BLACKTHORN<small>THE LAST SIGNAL</small></span></button>
+    <div class="top-actions"><span class="headphone-note">◖◗ &nbsp; BEST WITH HEADPHONES</span><button class="icon-button" id="sound" aria-label="Enable sound" title="Toggle sound">♪<span class="slash">/</span></button><button class="icon-button" id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button><button class="icon-button hidden" id="pauseButton" aria-label="Pause game">II</button></div>
+  </header>
+  <main id="home">
+    <div class="home-copy"><div class="eyebrow"><span class="live-dot"></span> NIGHTMARE EDITION · ONE TOUCH KILLS</div><div class="title-pre">SOMETHING IS STILL OUT THERE.</div><h1>BLACKTHORN</h1><div class="subtitle"><span></span> THE LAST SIGNAL <span></span></div><p class="tagline">The dark has learned to hunt.</p><p class="intro-copy">Five places. One missing person. A voice on the radio<br class="desktop"> that knows you a little too well.</p><div class="start-actions"><button id="start" class="primary">Enter the forest <span>→</span></button><button id="continue" class="text-button hidden">Continue journey <span>→</span></button></div><div class="home-links"><button id="chaptersButton">Levels & scores <span>→</span></button><span>·</span><button id="howButton">How to survive</button><span>·</span><button id="settingsButton">Settings</button></div><div class="campaign-summary">CAMPAIGN BEST <strong id="campaignScore">0</strong> POINTS</div><div class="experience-note"><span>◎</span> Single player <i></i> 3D exploration <i></i> Your choices matter</div></div>
+    <aside class="signal-card"><div class="signal-top"><span class="live-dot"></span> INCOMING TRANSMISSION <span>87.6 FM</span></div><div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>“If you can hear me…<br>don't follow the lights.”</p><div class="signal-caption">UNKNOWN CALLER <span>00:17</span></div></aside>
+    <footer class="home-footer"><div class="chapter-rail" id="chapterRail"></div><div class="footer-bottom"><span>A STORY TOLD IN FIVE NIGHTMARES</span><span>Darkness. Sudden scares. No way back unchanged.</span><span class="version">VOL. 02 / 2026</span></div></footer>
+  </main>
+  <section id="hud" class="hidden" aria-label="Game status">
+    <div class="score-panel"><small>LEVEL SCORE</small><strong id="scoreValue">0</strong><span id="threatText">CONTACT IS FATAL</span></div><div class="mission"><span class="eyebrow" id="chapterLabel"></span><h2 id="missionTitle"></h2><p id="objective"></p><div id="clueDots"></div></div>
+    <div class="compass"><span>W</span><span>·</span><span id="heading">N</span><span>·</span><span>E</span><small id="waypoint">FOLLOW THE LANTERNS</small></div>
+    <div id="crosshair" aria-hidden="true"></div><div id="interactPrompt" class="hidden"><kbd>E</kbd> <span></span></div>
+    <div class="survival"><div class="meter-label"><span>COMPOSURE</span><span id="sanityText">100%</span></div><div class="meter"><i id="sanityBar"></i></div><div class="survival-row"><button id="flashButton" title="F · Flashlight"><span>☀</span> <span id="batteryText">100%</span> <kbd>F</kbd></button><span id="reviveLabel">◇ ◇ ◇ <small>REVIVES</small></span></div><div class="stamina"><i id="staminaBar"></i></div></div>
+    <div class="radio" id="radio"><div><span class="live-dot"></span><span id="radioSender">THE VOICE · 87.6 FM</span><span class="radio-bars">▂▅▃▇▂</span></div><p id="radioText"></p></div>
+    <nav class="game-tools"><button id="flareButton"><kbd>Q</kbd> Flare <span id="flareCount">3</span></button><button id="journalButton"><kbd>J</kbd> Evidence <span id="evidenceCount">0/3</span></button><button id="hintButton"><kbd>H</kbd> Get a hint <span id="hintCount">3</span></button><span class="desktop">WASD move · Mouse look · Shift run · Esc pause</span></nav>
+    <div id="toast" role="status"></div><div id="touchControls"><div class="dpad"><button data-key="KeyW" aria-label="Move forward">↑</button><button data-key="KeyA" aria-label="Move left">←</button><button data-key="KeyS" aria-label="Move backward">↓</button><button data-key="KeyD" aria-label="Move right">→</button></div><button id="touchInteract">E</button></div>
+  </section>
+  <div id="scare" class="hidden" aria-hidden="true"><div class="scare-face"><i></i><i></i><b></b></div><span>YOU WERE NEVER ALONE</span></div>
+  <div id="modal" class="hidden"><section id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
+  <div id="engineError" class="hidden"><h2>The signal couldn’t connect.</h2><p>This game needs WebGL. Try a browser with hardware acceleration enabled.</p><button onclick="location.reload()">Try again</button></div>
+  <script type="module" src="game.js"></script>
+<script type="module" src="./visits.js"></script></body>
+</html>
